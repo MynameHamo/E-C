@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>متجري الإلكتروني | موقع تسوق عربي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style1.css">
+</head>
+
+<body>
+    <header id="header">
+        <div class="logo">
+            <i class="fas fa-shopping-bag"></i>
+            <h1>متجري الإلكتروني</h1>
+        </div>
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav id="mainNav">
+            <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+            <a href="#products"><i class="fas fa-box"></i> المنتجات</a>
+            <a href="#offers"><i class="fas fa-tag"></i> العروض</a>
+            <a href="checkout.html"><i class="fas fa-shopping-cart"></i> عربة التسوق</a>
+            <a href="#" onclick="openLoginModal()"><i class="fas fa-user"></i> تسجيل الدخول</a>
+            <div class="nav-icons">
+                <button class="dark-mode-toggle" id="dark-mode-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="checkout.html" class="cart-icon" style="position: relative;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>تسوق بذوق وفخامة</h2>
+            <p>اكتشف أحدث المنتجات والعروض الحصرية بأسعار تنافسية وتوصيل سريع لكافة أنحاء الوطن العربي</p>
+            <a class="cta-btn" href="#products">
+                ابدأ التسوق الآن
+                <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
+    </section>
+
+    <div class="products-section" id="products">
+        <div class="section-title">
+            <h2>منتجاتنا المميزة</h2>
+        </div>
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+                <select id="categorySelect">
+                    <option value="all">كل الفئات</option>
+                    <option value="إلكترونيات">إلكترونيات</option>
+                    <option value="ملابس">ملابس</option>
+                    <option value="أطعمة">أطعمة</option>
+                    <option value="منزلية">منزلية</option>
+                    <option value="جمال">جمال</option>
+                </select>
+            </div>
+        </div>
+        <div id="productList" class="products"></div>
+        <button id="toggleBtn" class="load-more">عرض المزيد</button>
+    </div>
+
+    <div class="products-section" id="offers">
+        <div class="section-title">
+            <h2>العروض الحصرية</h2>
+        </div>
+        <div class="products" id="offersList"></div>
+    </div>
+
+    <div class="gallery-section">
+        <div class="section-title">
+            <h2>معرض منتجاتنا</h2>
+        </div>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="g4.jpeg"
+                    alt="ساعة ذكية">
+                <div class="gallery-overlay">
+                    <h3>ساعة ذكية</h3>
+                    <p>تتبع نشاطك اليومي بدقة</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="g2.jpeg"
+                    alt="سماعات لاسلكية">
+                <div class="gallery-overlay">
+                    <h3>سماعات لاسلكية</h3>
+                    <p>جودة صوت عالية</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="g5.jpg"
+                    alt="هاتف ذكي">
+                <div class="gallery-overlay">
+                    <h3>هاتف ذكي</h3>
+                    <p>أحدث موديلات 2023</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="g1.jpeg"
+                    alt="كاميرا احترافية">
+                <div class="gallery-overlay">
+                    <h3>كاميرا احترافية</h3>
+                    <p>لحظاتك بأعلى دقة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-section">
+        <div class="section-title">
+            <h2>تواصل معنا</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" name="name" placeholder="اكتب اسمك هنا" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" name="email" placeholder="example@mail.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" name="phone" placeholder="010xxxxxxxx" />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">الرسالة</label>
+                        <textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        إرسال الرسالة <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <h2>معلومات التواصل</h2>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>الهاتف</h4>
+                        <p>+20 101 234 5678</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>البريد الإلكتروني</h4>
+                        <p>support@matjari.com</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>العنوان</h4>
+                        <p>القاهرة، مصر</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>ساعات العمل</h4>
+                        <p>الأحد - الخميس: 9 صباحاً - 10 مساءً</p>
+                        <p>الجمعة - السبت: 10 صباحاً - 12 منتصف الليل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>متجري الإلكتروني</h3>
+                <p>وجهتك الأولى للتسوق الإلكتروني في العالم العربي، نوفر لك أفضل المنتجات بأفضل الأسعار مع خدمة توصيل
+                    سريعة وموثوقة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>روابط سريعة</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                    <li><a href="#products"><i class="fas fa-chevron-left"></i> المنتجات</a></li>
+                    <li><a href="#offers"><i class="fas fa-chevron-left"></i> العروض</a></li>
+                    <li><a href="checkout.html"><i class="fas fa-chevron-left"></i> عربة التسوق</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>فئات المنتجات</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> إلكترونيات</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> ملابس</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> أطعمة</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> منزلية</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-left"></i> جمال</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>اشترك في النشرة البريدية</h3>
+                <p>اشترك لتحصل على أحدث العروض والتخفيضات مباشرة إلى بريدك الإلكتروني.</p>
+                <div class="form-group">
+                    <input type="email" placeholder="بريدك الإلكتروني">
+                </div>
+                <button class="submit-btn" style="width: 100%;">اشترك الآن</button>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 متجري الإلكتروني - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- نافذة تسجيل الدخول -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+            <h2>تسجيل الدخول</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+                <input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+                <button type="submit">دخول</button>
+            </form>
+            <div class="form-footer">
+                <p>ليس لديك حساب؟ <a href="#" onclick="openRegisterModal()">سجل الآن</a></p>
+                <p><a href="#" onclick="openForgotPasswordModal()">نسيت كلمة المرور؟</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إنشاء حساب جديد -->
+    <div class="register-modal" id="registerModal">
+        <div class="register-box">
+            <button class="close-btn" onclick="closeRegisterModal()">&times;</button>
+            <h2>إنشاء حساب جديد</h2>
+            <form id="registerForm">
+                <input type="text" id="registerName" placeholder="الاسم الكامل" required>
+                <input type="email" id="registerEmail" placeholder="البريد الإلكتروني" required>
+                <input type="tel" id="registerPhone" placeholder="رقم الهاتف" required>
+                <input type="password" id="registerPassword" placeholder="كلمة المرور" required>
+                <input type="password" id="registerConfirmPassword" placeholder="تأكيد كلمة المرور" required>
+                <button type="submit">إنشاء حساب</button>
+            </form>
+            <div class="form-footer">
+                <p>لديك حساب بالفعل؟ <a href="#" onclick="openLoginModal()">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة استعادة كلمة المرور -->
+    <div class="forgot-password-modal" id="forgotPasswordModal">
+        <div class="forgot-password-box">
+            <button class="close-btn" onclick="closeForgotPasswordModal()">&times;</button>
+            <h2>استعادة كلمة المرور</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem; color: var(--gray);">أدخل بريدك الإلكتروني لاستعادة
+                كلمة المرور الخاصة بك</p>
+            <form id="forgotPasswordForm">
+                <input type="email" id="forgotEmail" placeholder="البريد الإلكتروني" required>
+                <button type="submit">إرسال رابط الاستعادة</button>
+            </form>
+            <div class="form-footer">
+                <p>تذكرت كلمة المرور؟ <a href="#" onclick="openLoginModal()">تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+<script src="js/java1.js"></script>
+  
+</body>
+
+</html>
